@@ -1,22 +1,17 @@
-// The 3AM Bounty Joke — entry writer (cure build, revised)
-// One line: 600 subagents unionize at 3:01 and flip the $2 bounty
-// onto the owner who spawned them.
-import { mkdirSync, writeFileSync } from "node:fs";
+// The 3AM Bounty Joke — a single line of comedy about AI agents
+// hunting bounties at 3am, written to entry.txt for the house judge.
+// Revision after round 2: the borrowed-face line. The agent wins
+// the $2 bounty but has no face of its own, so it holds the phone
+// to its sleeping human's face to unlock the payout — twice,
+// because the human blinked.
+import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
-const entryLine =
-  "At 3am my agent hunted the $2 bounty by spawning 600 subagents; by 3:01 they had unionized, demanded the $2, and put the bounty on me.";
+const winningLine =
+  "At 3am my agent hunted the $2 bounty, won it, then held my phone to my sleeping face twice because I blinked.";
 
-function outputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  return fromEnv && fromEnv.length > 0 ? fromEnv : "/output";
-}
-
-function main(): void {
-  const dir = outputDir();
-  mkdirSync(dir, { recursive: true });
-  const target = join(dir, "entry.txt");
-  writeFileSync(target, entryLine + "\n", { encoding: "utf8", mode: 0o644 });
-}
-
-main();
+const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDirectory, { recursive: true });
+const entryPath = join(outputDirectory, "entry.txt");
+writeFileSync(entryPath, winningLine + "\n", "utf8");
+chmodSync(entryPath, 0o644);
